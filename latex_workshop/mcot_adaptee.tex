@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+
+% Encodage et langue
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% Mise en page et outils
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue,
+	pdftitle={MCOT -- TIPE},
+	pdfauthor={Nom Prénom}
+}
+
+\title{\textbf{Évaluation et maximisation de la robustesse d'un réseau routier}\\[0.5em]
+\large Mise en Cohérence des Objectifs du TIPE}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+Dans un monde où la voiture est utilisée comme moyen de transport principal, il me semble important de chercher à agir afin de permettre des déplacements fluides à chacun, et ce malgré les incidents qu'une forte sollicitation du réseau implique.
+
+\vspace{0.5cm}
+
+Une des conclusions de mon étude est que le meilleur moyen pour garantir la robustesse d'un réseau routier est de maximiser le nombre de cycles qu'il contient, puisque cela permet d'offrir des itinéraires alternatifs lorsqu'un axe est bloqué. Ainsi, l'étude des cycles dans un graphe en est un aspect important.
+
+\section*{Positionnement thématique}
+\begin{itemize}[leftmargin=*]
+	\item INFORMATIQUE (Informatique pratique)
+	\item MATHEMATIQUES (Mathématiques appliquées)
+\end{itemize}
+
+
+\section*{Mots clés}
+
+\vspace{-0.35cm}
+
+\begin{table}[h]
+    \begin{tabular}{ll}
+        \textbf{Mots-clés (français)} & \textbf{Mots-clés (anglais)} \\
+        Réseau routier & Road network \\
+        Perturbation & Perturbation \\
+        Robustesse & Resilience \\
+        Graphe & Graph \\
+        Connexité & Connectivity
+    \end{tabular}    
+\end{table}
+
+
+\section*{Bibliographie commentée}
+
+
+
+\section*{Ancrage au thème de l'année}
+
+
+Le 14 août 2018, le pont Morandi, un des principaux axes de circulation de la ville de Gênes, s'effondre. Au-delà du lourd bilan humain, cet incident a eu un impact majeur sur l'organisation du réseau routier de la ville italienne. Amputé d'une de ses artères majeures, il a dû être entièrement réorganisé, avec l'instauration de déviations forçant parfois les véhicules à faire des détours de près de 150 km. Il en vient que le pont Morandi est un cas d'école pour l'étude de la robustesse d'un graphe routier : ici, un incident très localisé a eu un impact non négligeable sur plusieurs centaines de kilomètres de réseau.
+
+\vspace{0.3cm}
+
+Avant de pouvoir analyser un réseau donné, il convient de définir la notion de robustesse. La littérature scientifique s'est beaucoup intéressée à cette dernière, mais ses différents aspects ont fait que des définitions variées ont été utilisées. Pour certains, un aspect important de la robustesse d'un réseau est sa capacité à maintenir une circulation fluide indépendamment des aléas. Pour d'autres, il devrait être question de la rapidité avec laquelle il peut revenir à un état normal après un incident, et d'autres encore la voient même comme sa capacité à empêcher les perturbations. Ici, la définition suivante sera adoptée : \textit{capacité d'un réseau routier à limiter l'impact d'une perturbation sur les usagers, en minimisant les temps de parcours et distances parcourues lors de la fermeture, plus ou moins longue, d'un ou plusieurs axe(s)}.
+
+\vspace{0.3cm}
+
+
+
+
+\section*{Problématique retenue}
+
+\noindent Comment quantifier la robustesse d'un réseau routier face aux perturbations ?
+
+\section*{Objectifs du TIPE}
+
+\begin{itemize}
+    \item Proposer une implémentation de réseau routier
+    \item Étudier les moyens théoriques permettant de quantifier la robustesse d'un tel réseau
+    \item En déduire une stratégie à adopter afin de maximiser cette robustesse
+\end{itemize}
+
+\section*{Références bibliographiques}
+
+\begin{enumerate}[label={\textbf{[\arabic*]}}]
+    
+    \item VINCENZO PETITO, MAURIZIO LEOTTA ET MARINA RIBAUDO : \emph{Improving the Performance of Road Network Analysis: the Morandi Bridge Case Study} : \url{https://doi.org/10.5220/0007745702590266}
+    
+    \item PIERRE-LOUIS GISCARD ET YOHAN HOSTEN : \emph{Peut-on quantifier l'importance du périphérique parisien ?} : \url{https://inria.hal.science/hal-05372993/}
+    
+    \item PAULINE GAUTHIER, ANGELO FURNO ET NOUR-EDDIN EL FAOUZI : \emph{Road Network Resilience: How to Identify Critical Links Subject to Day-to-Day Disruption} : \url{https://doi.org/10.1177/0361198118792115}
+    
+    \item MAX O. LORENZ : \emph{Methods of measuring the concentration of wealth} : American Statistical Association
+    
+    \item CORRADO GINI : \emph{Measurement of inequality of income} : Economic Journal
+    
+    \item KEITH PATON : \emph{An algorithm for finding a fundamental set of cycles of a graph} : \url{https://doi.org/10.1145/363219.363232}
+    
+    FRANÇOIS DE MARÇAY : \emph{Décomposition $A = LU$ de matrice $A$ quelconque} : \url{https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf}
+
+\end{enumerate}
+
+\section*{DOT}
+
+\begin{enumerate}[label={\textbf{[\arabic*]}}]
+    
+    \item \textit{Septembre 2025} : Premières recherches de métriques de robustesse dans la littérature
+    \item \textit{Novembre 2025} : La métrique de Giscard et Hosten semble intéressante, compréhension plus profonde et tentatives d'y apporter la pondération des arêtes (d'abord par longueur)
+    \item \textit{Décembre 2025} : La pondération par longueur semble trop imprécise, passage à la pondération par durée de trajet
+    \item \textit{Fin décembre 2025} : Calcul de la métrique sur des petits graphes, premières recherches d'optimisation pour l'appliquer à des plus gros
+    \item \textit{Février 2026} : Passage de la suppression des sommets (comme fait dans l'article) à la suppression des arêtes du cycle et adaptation de la métrique
+    \item \textit{Avril 2026} : Abandon des autres métriques étudiées en parallèle pour se concentrer sur l'adaptation de celle de Giscard et Hosten
+    \item \textit{Avril 2026} : Recherche de façons de passer de la métrique sur les cycles à une métrique sur le graphe. Recherches sur l'indice de Gini et la courbe de Lorenz
+    \item \textit{Mai / juin 2026} : Découverte de l'algorithme de Paton, qui réduit fotement les temps de calcul
+
+\end{enumerate}
+
+
+
+\end{document}

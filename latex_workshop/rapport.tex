@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+
+% Encodage et langue
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% Mise en page et outils
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks, citecolor=black]{hyperref}
+\usepackage{csquotes}
+\usepackage{biblatex}
+
+\addbibresource{bib.bib}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue,
+	pdftitle={Rapport -- TIPE},
+	pdfauthor={}
+}
+
+\definecolor{accent}{RGB}{204, 204, 255} % Équivalent proche de blue!20
+
+\NewTColorBox[auto counter, number within=section]{theorem}{ m O{} }{
+    enhanced,
+    sharp corners,
+    colback=white,
+    colframe=accent,
+    boxrule=1.5pt,
+    fonttitle=\bfseries,
+    coltitle=black,
+    title={Définition : #1},
+    attach boxed title to top left={
+        xshift=3mm,
+        yshift*=-\tcboxedtitleheight/2
+    },
+    boxed title style={
+        sharp corners,
+        colback=accent,
+        boxrule=0pt,
+        top=1mm,
+        bottom=1mm,
+        left=2mm,
+        right=2mm
+    },
+    top=3mm,
+    bottom=3mm,
+    left=3mm,
+    right=3mm,
+    #2
+}
+
+\newcommand{\G}{\ensuremath{\mathbf{G}}}
+\renewcommand{\S}{\ensuremath{\mathbf{S}}}
+\newcommand{\A}{\ensuremath{\mathbf{A}}}
+\newcommand{\C}{\ensuremath{\mathbf{C}}}
+\newcommand{\w}{\ensuremath{\mathnormal{w}}}
+
+
+
+
+
+\title{\textbf{Évaluation et maximisation de la robustesse d'un réseau routier}\\[0.5em]
+\large Trame de la présentation}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+
+\section*{Introduction}
+
+Le 14 août 2018 à Gênes (Italie), le pont Morandi, un des principaux axes de circulation de la ville, s'est effondré. Au delà du bilan humain de 43 morts et 16 blessés\cite{morandi_wiki}, la fermeture pendant près de 2 ans de l'un des principaux points de passage de Gênes a mis les usagers de la route en difficulté, en obligeant certains à faire des détours de 150 km\cite{morandi_franceinfo}.
+
+Cela se comprend particulièrement bien en observant le plan du réseau routier de la ville et la situation du pont Morandi en son sein. Une conclusion que l'on serait tentés de faire est que ce dernier n'est pas robuste : la fermeture d'un unique axe a engendré de grands rallongements de trajets :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{assets/plan_morandi_annote.png}
+    \caption{Plan simplifié du réseau routier de Gênes}
+\end{figure}
+
+\vspace{4mm}
+
+Il en vient la problématique suivante : \textit{Comment quantifier la robustesse d'un réseau routier face aux perturbations ?}
+
+\vspace{4mm}
+
+Avant toute chose, il convient de définir la notion de \textit{robustesse}. La littérature scientifique s'est beaucoup intéressée à cette dernière, mais ses différents aspects ont fait que des définitions variées ont été utilisées. Pour certains, un aspect important de la robustesse d'un réseau est sa capacité à maintenir une circulation fluide indépendamment des aléas. Pour d'autres, il devrait être question de la rapidité avec laquelle il peut revenir à un état normal après un incident, et d'autres encore la voient même comme sa capacité à empêcher les perturbations. Ici, la définition suivante sera adoptée :
+
+\begin{theorem}{Robustesse}
+    Capacité d'un réseau routier à limiter l'impact d'une perturbation sur les usagers, en minimisant les temps de parcours et distances parcourues lors de la fermeture, plus ou moins longue, d'un ou plusieurs axe(s).
+\end{theorem}
+
+\vspace{4mm}
+
+\noindent L'étude consistera alors à :
+
+\begin{itemize}
+    \item Définir une métrique de robustesse pour un réseau routier, à partir de ses cycles ;
+    \item L'adapter afin de permettre les simulations informatiques.
+\end{itemize}
+
+
+\section*{Considérations préliminaires}
+
+\subsection*{Formalisation du problème}
+
+On modélise un réseau routier par un graphe $\G = (\S, \A, \w)$ où :
+
+\begin{itemize}
+    \item $\S \subset \mathbb{N}$ est l'ensemble des \textbf{intersections} du réseau (sommets du graphe) ;
+    \item $\A \subset \S^2$ est l'ensemble des \textbf{routes} du réseau (arêtes du graphe) ;
+    \item $\w : \A \rightarrow \mathbb{R}_+^*$ est une fonction de pondération des arêtes.
+\end{itemize}
+
+Plus précisément, $\w$ est telle que :
+\begin{itemize}
+    \item Pour $a = \{i, j\} \in \S^2$, $w(a) = w_{ij} = \ell(a) / v(a)$ avec $\ell(a)$ la longueur (en mètres) de l'axe et $v(a)$ (en mètres par seconde) la vitesse moyenne d'un véhicule qui parcourt cet axe ;
+    \item Pour $\{i, j\} \in \S^2 \backslash \A$, on pose $w_{ij} = + \infty$.
+\end{itemize}
+
+Ainsi, $\w(a)$ n'est autre que la durée de parcours de l'arête $a$.
+
+
+\subsection*{La matrice d'adjacence}
+
+Soit $A \in \{0;1\}^{n \times n}$ la matrice d'adjacence d'un graphe non pondéré à $n$ sommets. Par produit matriciel, on a : $$A^2 = \bigg(\sum\limits_{k=1}^n A_{ij}A_{kj}\bigg)_{1 \leq i,j \leq n}$$
+
+Autrement dit, $(A^2)_{ij}$ représente le nombre de chemins $i \rightarrow k \rightarrow j$ (de longueur 2) reliant $i$ à $j$ dans le graphe. Par extension, $(A^p)_{ij}$ est le nombre de chemins de longueur $p$ reliant $i$ à $j$.
+
+On déduit ainsi que $\sum\limits_{p = 0}^{+ \infty} A^p$ est la matrice représentant le nombre de chemins entre chaque paire de sommets, indépendamment de leurs longueurs.
+
+\vspace{4mm}
+
+Nous voulons traduire matriciellement l'importance des arêtes du graphe. Intuitivement, si une arête est une composante de beaucoup de chemins alors elle peut être considérée comme importante. La somme des puissances de la matrice d'adjacence est donc un bon moyen d'obtenir ce résultat. \textbf{À REFORMULER}
+
+Nous voulons cependant adapter ce résultat aux réseaux routiers, qui sont des graphes pondérés.
+
+Pour cela, on peut considérer qu'un trajet long a moins de chance d'être emprunté qu'un trajet court, qui peut être une partie de davantage de trajets. Ainsi, les arêtes à grandes pondération (long temps de trajet) devraient avoir une importance moindre. \textbf{À REFORMULER}
+
+C'est pourquoi, au lieu de considérer la matrice d'adjacence du graphe, nous travaillerons avec la matrice : $$\Delta = [e^{-\beta \w_{ij}}]_{(i, j)}$$ où $\beta \in \mathbb{R}_+^*$ dépend du graphe. En général, et notamment pour notre étude, poser $\beta = \frac{1}{w_{\text{moy}}}$ convient.
+
+
+
+
+
+\printbibliography
+
+\end{document}

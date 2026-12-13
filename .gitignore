@@ -1,1 +1,4 @@
-latex_workshop/
+latex_workshop/*
+!latex_workshop/*.tex
+!latex_workshop/*.bib
+!latex_workshop/assets
