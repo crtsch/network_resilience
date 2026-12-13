@@ -22,9 +22,15 @@
 \usepackage[hidelinks, citecolor=black]{hyperref}
 \usepackage[bottom]{footmisc} 
 \usepackage{csquotes}
-\usepackage{biblatex}
+\usepackage[sorting=none]{biblatex}
 
 \addbibresource{bib.bib}
+
+\DeclareBibliographyCategory{cited}
+
+\AtEveryCitekey{
+  \addtocategory{cited}{\thefield{entrykey}}
+}
 
 \usepgfplotslibrary{dateplot}
 \pgfplotsset{compat=1.18}
@@ -34,39 +40,8 @@
 	colorlinks=true,
 	linkcolor=blue,
 	urlcolor=blue,
-	pdftitle={Rapport -- TIPE},
+	pdftitle={Trame -- TIPE},
 	pdfauthor={}
-}
-
-\definecolor{accent}{RGB}{204, 204, 255} % Équivalent proche de blue!20
-
-\NewTColorBox[auto counter, number within=section]{theorem}{ m O{} }{
-    enhanced,
-    sharp corners,
-    colback=white,
-    colframe=accent,
-    boxrule=1.5pt,
-    fonttitle=\bfseries,
-    coltitle=black,
-    title={Définition : #1},
-    attach boxed title to top left={
-        xshift=3mm,
-        yshift*=-\tcboxedtitleheight/2
-    },
-    boxed title style={
-        sharp corners,
-        colback=accent,
-        boxrule=0pt,
-        top=1mm,
-        bottom=1mm,
-        left=2mm,
-        right=2mm
-    },
-    top=3mm,
-    bottom=3mm,
-    left=3mm,
-    right=3mm,
-    #2
 }
 
 \newcommand{\G}{\ensuremath{\mathbf{G}}}
@@ -97,7 +72,7 @@ Cela se comprend particulièrement bien en observant le plan du réseau routier 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.35\linewidth]{assets/plan_morandi_annote.png}
+    \includegraphics[width=0.4\linewidth]{assets/plan_morandi_annote.png}
     \caption{Plan simplifié du réseau routier de Gênes}
 \end{figure}
 
@@ -105,15 +80,10 @@ Cela se comprend particulièrement bien en observant le plan du réseau routier 
 
 Il en vient la problématique suivante : \textit{Comment quantifier la robustesse d'un réseau routier face aux perturbations ?}
 
-\vspace{4mm}
 
-Avant toute chose, il convient de définir la notion de \textit{robustesse}. La littérature scientifique s'est beaucoup intéressée à cette dernière, mais ses différents aspects ont fait que des définitions variées ont été utilisées. Pour certains, un aspect important de la robustesse d'un réseau est sa capacité à maintenir une circulation fluide indépendamment des aléas. Pour d'autres, il devrait être question de la rapidité avec laquelle il peut revenir à un état normal après un incident, et d'autres encore la voient même comme sa capacité à empêcher les perturbations. Ici, la définition suivante sera adoptée :
+Avant toute chose, il convient de définir la notion de \textit{robustesse}. La littérature scientifique s'est beaucoup intéressée à cette dernière, mais ses différents aspects ont fait que des définitions variées ont été utilisées. Pour certains, un aspect important de la robustesse d'un réseau est sa capacité à maintenir une circulation fluide indépendamment des aléas. Pour d'autres, il devrait être question de la rapidité avec laquelle il peut revenir à un état normal après un incident, et d'autres encore la voient même comme sa capacité à empêcher les perturbations. Ici, la définition suivante sera adoptée : \textit{capacité d'un réseau routier à limiter l'impact d'une perturbation sur les usagers, en minimisant les temps de parcours lors de la fermeture, plus ou moins longue, d'un ou plusieurs axe(s).}
 
-\begin{theorem}{Robustesse}
-    Capacité d'un réseau routier à limiter l'impact d'une perturbation sur les usagers, en minimisant les temps de parcours et distances parcourues lors de la fermeture, plus ou moins longue, d'un ou plusieurs axe(s).
-\end{theorem}
-
-\vspace{4mm}
+\break
 
 \noindent L'étude consistera alors à :
 
@@ -137,7 +107,8 @@ Plus précisément, $\w$ est telle que :
 
 \begin{itemize}
     \item Pour $a = \{i, j\} \in \S^2$, $w(a) = w_{ij} = \ell(a) / v(a)$ avec $\ell(a)$ la longueur (en mètres) de l'axe et $v(a)$ (en mètres par seconde) la vitesse moyenne d'un véhicule qui parcourt cet axe ;
-    \item Pour $\{i, j\} \in \S^2 \backslash \A$, on pose $w_{ij} = + \infty$.
+    \item Pour $\{i, j\} \in \S^2 \backslash \A$, on pose $w_{ij} = + \infty$ ;
+    \item $w_{ij} = w_{ji}$ (le graphe est non orienté)
 \end{itemize}
 
 Ainsi, $\w(a)$ n'est autre que la durée de parcours de l'arête $a$.
@@ -289,13 +260,6 @@ En 1905, Max O. Lorenz étudiait la répartition des salaires au sein de la soci
 \footnotetext{Ici, Lorenz a représenté la part de la population en fonction de la part du revenu. En pratique, la représentation retenue (et que nous utiliserons ici) est la part du revenu en fonction de la part de la population (inversion abscisse et ordonnée).}
 
 \begin{figure}[H]
-    \begin{minipage}[c]{0.58\linewidth}
-        Interprétation : la droite $y = x$ correspond à une situation d'égalité parfaite : chaque individu a exactement le même salaire. Plus la courbe s'éloigne de cette diagonale, plus la situation est inégalitaire : une faible part de la population la plus riche gagne une grande partie des revenus.
-        
-        \vspace{2mm}
-        Ici, 10\% de la population possède 35\% des revenus.
-    \end{minipage}
-    \hfill
     \begin{minipage}[c]{0.38\linewidth}
         \centering
         \begin{tikzpicture}
@@ -334,6 +298,13 @@ En 1905, Max O. Lorenz étudiait la répartition des salaires au sein de la soci
 
             \end{axis}
         \end{tikzpicture}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.58\linewidth}
+        \textbf{Interprétation :} la droite $y = x$ correspond à une situation d'égalité parfaite : chaque individu a exactement le même salaire. Plus la courbe s'éloigne de cette diagonale, plus la situation est inégalitaire : une faible part de la population la plus riche gagne une grande partie des revenus.
+        
+        \vspace{2mm}
+        Ici, 10\% de la population possède 35\% des revenus.
     \end{minipage}
 \end{figure}
 
@@ -376,7 +347,76 @@ Par exemple, le graphe suivant a un indice de Gini d'environ $0.68$ :
 \end{figure}
 
 
+\section*{Méthode d'optimisation pour l'implémentation informatique}
 
-\printbibliography
+Théoriquement, la formule trouvée donne une très bonne information sur la robustesse d'un réseau. Cependant, en pratique, l'implémentation naïve d'un algorithme calculant l'indice de Gini d'un graphe ne termine pas sur des instances (graphes) de grande ou moyenne taille.
+
+Cela est dû au fait que tracer la courbe de Lorenz nécessite une calcul sur l'ensemble des cycles du graphe, dont le nombre peut vite devenir très grand : pour un graphe à 20 sommets et dense à 30\%\footnote{Qui a 30\% des arêtes d'un graphe complet à 20 sommets}, il est de : $$\sum\limits_{k = 3}^{20} \binom{20}{k} \frac{(k-1)!}{2}(0.3)^k \approx 7.2 \times 10^7 \text{ cycles}$$
+
+Il faudrait alors trouver un bon moyen d'approximer l'indice en considérant moins de cycles. Reste à savoir lesquels choisir afin d'obtenir une synthèse fidèle de la répartition de la centralité au sein du graphe.
+
+\vspace{4mm}
+
+En 1969, Keith Paton a justement créé un algorithme pour trouver un \textit{ensemble fondamental de cycles d'un graphe} \cite{paton_algo}. Il fonctionne comme suit :
+
+\vspace{4mm}
+
+\noindent \textbf{1.} Déterminer un arbre couvrant $\mathcal{A}$ de $\G$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\linewidth]{assets/paton1.png}
+\end{figure}
+
+\noindent \textbf{2.} Pour chaque arête de $\A \backslash \mathcal{A}$, il existe un unique chemin dans $\mathcal{A}$ reliant ses deux sommets
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\linewidth]{assets/paton2.png}
+\end{figure}
+
+\noindent \textbf{3.}  On obtient un cycle en ajoutant cette arête au chemin : c'est un \textit{cycle fondamental}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\linewidth]{assets/paton3.png}
+\end{figure}
+
+\vspace{4mm}
+
+En appliquant l'algorithme $|\S|$ fois, en choisissant à chaque fois un sommet différent pour être la racine de l'arbre couvrant, on obtient une liste de $|\S|(|\A|-|\S|+1)$ cycles.
+
+En les combinant, on peut constituer n'importe quel cycle du graphe. C'est donc une bonne base de cycles pour l'approximation de la courbe de Lorenz et de l'indice de Gini.
+
+\vspace{4mm}
+
+Cette méthode fonctionne particulièrement bien pour des grands graphes, car le nombre de cycles considérés est réduit mais suffisant pour avoir une idée de la forme globale de la courbe de Lorenz. Pour des petits graphes, la méthode naïve suffit.
+
+\vspace{4mm}
+
+Il est cependant important de noter que la courbe obtenue après simplification par algorithme de Paton n'est pas une approximation à proprement parler de la courbe de Lorenz : un cycle représente une part plus grande de l'ensemble des cycles fondamentaux que de l'ensemble des cycles, donc la courbe de Lorenz obtenue via l'algorithme de Paton sera mécaniquement plus proche de l'identité que celle calculée par méthode naïve. \textbf{Il est donc impossible de comparer deux indices de Gini calculés sur deux graphes par deux méthodes différentes.}
+
+\vspace{4mm}
+
+Une autre optimisation appliquée est de décomposer les matrices $A_c$ par la méthode $LU$, afin de simplifier le calcul des déterminants\footnote{Plus de détails en annexe} \cite{demarcay_lu}
+
+\section*{Conclusion}
+
+Nous avons ainsi pu construire une métrique sur les cycles d'un graphe pondéré qui nous a permis d'obtenir une métrique traduisant la robustesse d'un réseau complet.
+
+Le calcul brut étant impossible sur des grands graphes, nous avons également introduit un algorithme qui détermine un ensemble de cycles dits fondamentaux, sur lesquels le calcul de l'indice de Gini conserve son sens (à une dilatation des valeurs près).
+
+
+\nocite{*}
+
+\printbibliography[
+  category=cited,
+  title={Références citées}
+]
+
+\printbibliography[
+  notcategory=cited,
+  title={Références supplémentaires}
+]
 
 \end{document}
