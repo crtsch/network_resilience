@@ -8,7 +8,9 @@
 
 % Mise en page et outils
 \usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{enumitem}
@@ -131,6 +133,7 @@ On modélise un réseau routier par un graphe $\G = (\S, \A, \w)$ où :
 \end{itemize}
 
 Plus précisément, $\w$ est telle que :
+
 \begin{itemize}
     \item Pour $a = \{i, j\} \in \S^2$, $w(a) = w_{ij} = \ell(a) / v(a)$ avec $\ell(a)$ la longueur (en mètres) de l'axe et $v(a)$ (en mètres par seconde) la vitesse moyenne d'un véhicule qui parcourt cet axe ;
     \item Pour $\{i, j\} \in \S^2 \backslash \A$, on pose $w_{ij} = + \infty$.
@@ -153,16 +156,18 @@ Nous voulons traduire matriciellement l'importance des arêtes du graphe. Intuit
 
 Pour cela, on peut considérer qu'un trajet long a moins de chance d'être emprunté qu'un trajet court, qui lui peut être une partie de davantage de trajets. Ainsi, les arêtes à grandes pondération dans la matrice d'adjacence (longs temps de trajet) devraient avoir une importance moindre.
 
-C'est pourquoi, au lieu de considérer directement la matrice d'adjacence du graphe, nous travaillerons avec la matrice : $$\Delta = [e^{-\beta \w_{ij}}]_{(i, j)}$$
+C'est pourquoi, au lieu de considérer directement la matrice d'adjacence du graphe, nous travaillerons avec la matrice : $$\Delta = (e^{-\beta \w_{ij}})_{1 \leq i, j \leq |\S|}$$
 
 avec $\beta  \in \mathbb{R}_+^*$. Le $\beta$ optimal dépend du graphe. En effet, le choix de $\beta$ n'est autre qu'un arbitrage sur l'importance donnée aux arêtes à faibles temps de trajet : choisir un $\beta$ trop grand invisibiliserait complètement les plus longues arêtes, tandis que choisir un $\beta$ trop proche de 0 effacerait la pondération initiale par temps de trajets. 
 
 \begin{figure}[H]
       
+    \centering
+
     \begin{tikzpicture}
         \begin{axis}[
-            width=\textwidth,
-            height=0.3\textheight,
+            width=0.7\textwidth,
+            height=0.25\textheight,
             xmin=0, xmax=21,
             ymin=0, ymax=1.1,
             domain=0:21,
@@ -190,7 +195,7 @@ avec $\beta  \in \mathbb{R}_+^*$. Le $\beta$ optimal dépend du graphe. En effet
             thick
         ]
         {1}
-        node[pos=0.5, above, font=\footnotesize] {Tous les axes ont le même poids};
+        node[pos=0.5, above, font=\tiny] {Tous les axes ont le même poids};
         \addlegendentry{$\beta = 0.0$}
       
         \addplot[
@@ -205,7 +210,7 @@ avec $\beta  \in \mathbb{R}_+^*$. Le $\beta$ optimal dépend du graphe. En effet
             thick
         ]
         {exp(-0.5*x)}
-        node[pos=0.6, above, align=center, font=\footnotesize] {Courte durée $\implies$ gros poids \\ Grosses durées presque inexistantes};
+        node[pos=0.55, above, align=center, font=\tiny] {Courte durée $\implies$ gros poids \\ Grosses durées presque inexistantes};
         \addlegendentry{$\beta = 0.5$}
       
         \end{axis}
@@ -216,6 +221,46 @@ avec $\beta  \in \mathbb{R}_+^*$. Le $\beta$ optimal dépend du graphe. En effet
 
 En général, et notamment pour notre étude, poser $\beta = \frac{1}{w_{\text{moy}}}$ convient.
 
+
+\section*{Une notion de centralité de cycle}
+
+Maintenant que nous avons un moyen d'évaluer l'importance d'une arête dans le graphe, nous voulons témoigner de la centralité d'un cycle dans ce dernier.
+
+Inuitivement, nous voulons que le premier cycle ci-dessous ait une faible centralité, tandis que le second devrait en avoir une grande.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{assets/graphes_centralites.png}
+    \caption{Deux cycles à centralités différentes}
+\end{figure}
+
+\vspace{4mm}
+
+La stratégie que nous allons adopter pour cela est de mesurer à quel point les trajets sont modifiés après la suppression du cycle $c$ dont on veut calculer la centralité.
+
+On note $\Delta_c$ la matrice d'adjacence modifiée $\Delta$ du graphe $\G$ auquel on a retiré les arêtes de $c$. On a\footnote{Preuve en annexe} : $$\sum\limits_{k=0}^{+ \infty} \Delta_c^k = (I_{|\S|} - \Delta_c)^{-1}$$
+
+En notant $S_c = \sum\limits_{k=0}^{+ \infty} \Delta_c^k$ et $A_c = (I_{|\S|} - \Delta_c)^{-1}$ et en passant au déterminant, on a : $$\frac{1}{\det(A_c)} = \det(S_c) = \sum\limits_{\sigma \in S_{|\S|}} \varepsilon(\sigma)\prod\limits_{i=1}^{|\S|} S_{c_{i, \sigma(i)}}$$
+
+On note également $A = I_{|S|} - \Delta$.
+
+\vspace{4mm}
+
+Afin de comprendre pourquoi cette égalité va nous permettre de construire une métrique de centralité des cycles, il faut imaginer le flux routier comme un fluide conservatif en mouvement perpétuel : chaque véhicule est une particule (dont on suppose le nombre constant) qui se déplace dans le réseau sans s'arrêter et sans en sortir, et on peut donc s'imager qu'il se déplace sur des cycles disjoints reliés entre eux.
+
+C'est ici que la définition du déterminant comme somme sur les permutations de l'ensemble des sommets permet de traduire cela. Le théorème de décomposition d'une permutation en produit de cycles à supports disjoints\footnote{Énoncé et démonstration en annexe} permet de voir chaque permutation de $S_{|\S|}$ comme une de ces décompositions en cycles sur lesquelles les véhicules se déplacent.
+
+\vspace{4mm}
+
+Ainsi, suprimer un cycle $c$ revient à anéantir dans le déterminant tous les termes reposant sur des permutations qui contiennent au moins une de ses arêtes.
+
+Si les arêtes de $c$ sont dans beaucoup de décompositions, il y aura alors un grand écart entre $\det(A)$ et $\det(A_c)$.
+
+Puisque $0 \leq \det(A_c) \leq \det(A)$, on veut une métrique proportionnelle à $\frac{\det(A_c)}{\det(A)}$.
+
+Pour un cycle central (resp. peu central), $\frac{\det(A_c)}{\det(A)}$ sera proche de 0 (resp. proche de 1). On définit alors la centralité non normalisée d'un cycle $c$ comme suit : $$\mathcal{C}(c) = 1 - \frac{\det(I_{|S|} - \Delta_c)}{\det(I_{|S|} - \Delta)}$$
+
+En normalisant, afin que les centralités des cycles d'un graphe somment à un, on pose : $$\mathscr{C}(c) = \frac{\mathcal{C}(c)}{\sum_{d \in \C} \mathcal{C}(d)}$$
 
 
 \printbibliography
