@@ -15,11 +15,17 @@
 \usepackage{float}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
 \usepackage[hidelinks, citecolor=black]{hyperref}
 \usepackage{csquotes}
 \usepackage{biblatex}
 
 \addbibresource{bib.bib}
+
+\usepgfplotslibrary{dateplot}
+\pgfplotsset{compat=1.18}
+\author{}
 
 \hypersetup{
 	colorlinks=true,
@@ -116,8 +122,6 @@ Avant toute chose, il convient de définir la notion de \textit{robustesse}. La 
 
 \section*{Considérations préliminaires}
 
-\subsection*{Formalisation du problème}
-
 On modélise un réseau routier par un graphe $\G = (\S, \A, \w)$ où :
 
 \begin{itemize}
@@ -135,7 +139,7 @@ Plus précisément, $\w$ est telle que :
 Ainsi, $\w(a)$ n'est autre que la durée de parcours de l'arête $a$.
 
 
-\subsection*{La matrice d'adjacence}
+\section*{Importance d'une arête}
 
 Soit $A \in \{0;1\}^{n \times n}$ la matrice d'adjacence d'un graphe non pondéré à $n$ sommets. Par produit matriciel, on a : $$A^2 = \bigg(\sum\limits_{k=1}^n A_{ij}A_{kj}\bigg)_{1 \leq i,j \leq n}$$
 
@@ -145,15 +149,72 @@ On déduit ainsi que $\sum\limits_{p = 0}^{+ \infty} A^p$ est la matrice représ
 
 \vspace{4mm}
 
-Nous voulons traduire matriciellement l'importance des arêtes du graphe. Intuitivement, si une arête est une composante de beaucoup de chemins alors elle peut être considérée comme importante. La somme des puissances de la matrice d'adjacence est donc un bon moyen d'obtenir ce résultat. \textbf{À REFORMULER}
+Nous voulons traduire matriciellement l'importance des arêtes du graphe. Intuitivement, si une arête est une composante de beaucoup de chemins alors elle peut être considérée comme importante dans le graphe. La somme des puissances de la matrice d'adjacence est donc un bon moyen d'obtenir ce résultat. Ici, les réseaux routiers étant des graphes pondérés, il faudrait cependant adapter les coefficients de la matrice dont on somme les puissances afin d'en tenir compte.
 
-Nous voulons cependant adapter ce résultat aux réseaux routiers, qui sont des graphes pondérés.
+Pour cela, on peut considérer qu'un trajet long a moins de chance d'être emprunté qu'un trajet court, qui lui peut être une partie de davantage de trajets. Ainsi, les arêtes à grandes pondération dans la matrice d'adjacence (longs temps de trajet) devraient avoir une importance moindre.
 
-Pour cela, on peut considérer qu'un trajet long a moins de chance d'être emprunté qu'un trajet court, qui peut être une partie de davantage de trajets. Ainsi, les arêtes à grandes pondération (long temps de trajet) devraient avoir une importance moindre. \textbf{À REFORMULER}
+C'est pourquoi, au lieu de considérer directement la matrice d'adjacence du graphe, nous travaillerons avec la matrice : $$\Delta = [e^{-\beta \w_{ij}}]_{(i, j)}$$
 
-C'est pourquoi, au lieu de considérer la matrice d'adjacence du graphe, nous travaillerons avec la matrice : $$\Delta = [e^{-\beta \w_{ij}}]_{(i, j)}$$ où $\beta \in \mathbb{R}_+^*$ dépend du graphe. En général, et notamment pour notre étude, poser $\beta = \frac{1}{w_{\text{moy}}}$ convient.
+avec $\beta  \in \mathbb{R}_+^*$. Le $\beta$ optimal dépend du graphe. En effet, le choix de $\beta$ n'est autre qu'un arbitrage sur l'importance donnée aux arêtes à faibles temps de trajet : choisir un $\beta$ trop grand invisibiliserait complètement les plus longues arêtes, tandis que choisir un $\beta$ trop proche de 0 effacerait la pondération initiale par temps de trajets. 
 
+\begin{figure}[H]
+      
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=\textwidth,
+            height=0.3\textheight,
+            xmin=0, xmax=21,
+            ymin=0, ymax=1.1,
+            domain=0:21,
+            samples=200,
+            axis lines=left,
+            xlabel={$\w_{ij}$},
+            ylabel={$e^{-\beta \w_{ij}}$},
+            xtick={0,2,...,20},
+            ytick={0,0.2,0.4,0.6,0.8,1},
+            grid=both,
+            minor tick num=1,
+            legend style={
+                at={(0.98,0.85)},
+                anchor=north east,
+                fill=white,
+                font=\tiny
+            },
+            tick label style={font=\small},
+            ylabel style={at={(-0.05,1.15)}, anchor=north west, rotate=-90},
+            label style={font=\small},
+        ]
+      
+        \addplot[
+            blue,
+            thick
+        ]
+        {1}
+        node[pos=0.5, above, font=\footnotesize] {Tous les axes ont le même poids};
+        \addlegendentry{$\beta = 0.0$}
+      
+        \addplot[
+            red,
+            thick
+        ]
+        {exp(-0.1*x)};
+        \addlegendentry{$\beta = 0.1$}
+      
+        \addplot[
+            green!60!black,
+            thick
+        ]
+        {exp(-0.5*x)}
+        node[pos=0.6, above, align=center, font=\footnotesize] {Courte durée $\implies$ gros poids \\ Grosses durées presque inexistantes};
+        \addlegendentry{$\beta = 0.5$}
+      
+        \end{axis}
 
+    \end{tikzpicture}
+    \caption{Différentes valeurs de $\beta$}
+\end{figure}
+
+En général, et notamment pour notre étude, poser $\beta = \frac{1}{w_{\text{moy}}}$ convient.
 
 
 

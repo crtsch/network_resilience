@@ -29,7 +29,7 @@
 
 - 📄 `Beamer.pdf` : la présentation utilisée comme support le jour de l'épreuve
 
-- ~~📄 `Rapport.pdf` : la trame complète de ma présentation (rédigée après coup) qui rend compte de ce que j'ai présenté au jury~~
+- ~~📄 `Trame.pdf` : la trame complète de ma présentation (rédigée après coup) qui rend compte de ce que j'ai présenté au jury~~
 
 **|** *Les documents barrés seront ajoutés ultérieurement*
 
@@ -101,7 +101,7 @@ Vous trouverez donc dans ce repo deux MCOT : `MCOT_epreuve.pdf`, remise au SCEI,
 
 - 📄 `Beamer.pdf`: the presentation used as support on the day of the defense
 
-- ~~📄 `Rapport.pdf`: the complete outline of my presentation (written afterwards) which reports on what I presented to the jury~~
+- ~~📄 `Trame.pdf`: the complete outline of my presentation (written afterwards) which reports on what I presented to the jury~~
 
 **|** *Crossed-out documents will be added later*
 
