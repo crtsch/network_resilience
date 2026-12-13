@@ -20,6 +20,7 @@
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage[hidelinks, citecolor=black]{hyperref}
+\usepackage[bottom]{footmisc} 
 \usepackage{csquotes}
 \usepackage{biblatex}
 
@@ -90,7 +91,7 @@
 
 \section*{Introduction}
 
-Le 14 août 2018 à Gênes (Italie), le pont Morandi, un des principaux axes de circulation de la ville, s'est effondré. Au delà du bilan humain de 43 morts et 16 blessés\cite{morandi_wiki}, la fermeture pendant près de 2 ans de l'un des principaux points de passage de Gênes a mis les usagers de la route en difficulté, en obligeant certains à faire des détours de 150 km\cite{morandi_franceinfo}.
+Le 14 août 2018 à Gênes (Italie), le pont Morandi, un des principaux axes de circulation de la ville, s'est effondré. Au delà du bilan humain de 43 morts et 16 blessés \cite{morandi_wiki}, la fermeture pendant près de 2 ans de l'un des principaux points de passage de Gênes a mis les usagers de la route en difficulté, en obligeant certains à faire des détours de 150 km \cite{morandi_franceinfo}.
 
 Cela se comprend particulièrement bien en observant le plan du réseau routier de la ville et la situation du pont Morandi en son sein. Une conclusion que l'on serait tentés de faire est que ce dernier n'est pas robuste : la fermeture d'un unique axe a engendré de grands rallongements de trajets :
 
@@ -260,7 +261,120 @@ Puisque $0 \leq \det(A_c) \leq \det(A)$, on veut une métrique proportionnelle �
 
 Pour un cycle central (resp. peu central), $\frac{\det(A_c)}{\det(A)}$ sera proche de 0 (resp. proche de 1). On définit alors la centralité non normalisée d'un cycle $c$ comme suit : $$\mathcal{C}(c) = 1 - \frac{\det(I_{|S|} - \Delta_c)}{\det(I_{|S|} - \Delta)}$$
 
+\vspace{4mm}
+
 En normalisant, afin que les centralités des cycles d'un graphe somment à un, on pose : $$\mathscr{C}(c) = \frac{\mathcal{C}(c)}{\sum_{d \in \C} \mathcal{C}(d)}$$
+
+
+\section*{Robustesse d'un réseau routier}
+
+Maintenant que nous avons une métrique qui permet de mesurer la centralité des cycles d'un réseau, nous allons pouvoir construire une métrique globale, qui évalue la robustesse d'un réseau entier.
+
+\vspace{4mm}
+
+Pour cela, nous allons transposer à notre cadre d'étude deux outils initialement introduits en sciences économiques : la \textit{courbe de Lorenz} \cite{lorenz_1905} et l'\textit{indice de Gini} \cite{gini_1921}.
+
+\subsection*{Courbe de Lorenz}
+
+En 1905, Max O. Lorenz étudiait la répartition des salaires au sein de la société. Pour cela, il a associé à chaque individu la part du revenu global qu'il gagnait, les a classés par salaire croissant et a observé l'évolution de la part cumulée de revenu en fonction de la part de la population. Il obtint alors une fonction croissante de $[0;1]$ dans $[0; 1]$, valant $0$ en $0$ et $1$ en $1$ avec la représentation graphique suivante :
+
+\newsavebox{\textbox}
+\newlength{\textheightbox}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{assets/lorenz_courbe_originale.png}
+    \caption[Courbe de Lorenz des revenus en Prusse en 1892 et 1901]{Courbe de Lorenz des revenus en Prusse en 1892 et 1901\footnotemark{} \cite{lorenz_1905}}
+\end{figure}
+\footnotetext{Ici, Lorenz a représenté la part de la population en fonction de la part du revenu. En pratique, la représentation retenue (et que nous utiliserons ici) est la part du revenu en fonction de la part de la population (inversion abscisse et ordonnée).}
+
+\begin{figure}[H]
+    \begin{minipage}[c]{0.58\linewidth}
+        Interprétation : la droite $y = x$ correspond à une situation d'égalité parfaite : chaque individu a exactement le même salaire. Plus la courbe s'éloigne de cette diagonale, plus la situation est inégalitaire : une faible part de la population la plus riche gagne une grande partie des revenus.
+        
+        \vspace{2mm}
+        Ici, 10\% de la population possède 35\% des revenus.
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.38\linewidth}
+        \centering
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\linewidth,
+                height=\linewidth,
+                xmin=0, xmax=1,
+                ymin=0, ymax=1,
+                domain=0:1,
+                samples=200,
+                axis lines=left,
+                xlabel={Part de la population},
+                ylabel={Part des revenus},
+                xtick={0,0.2,0.4,0.6,0.8,1},
+                ytick={0,0.2,0.4,0.6,0.8,1},
+                grid=both,
+                minor tick num=1,
+                tick label style={font=\small},
+                ylabel style={at={(-0.05,1.15)}, anchor=north west, rotate=-90},
+                label style={font=\small},
+            ]
+        
+            \addplot[green, thin] {x};
+            \addplot[red, thick] {x^4};
+            
+            \draw [dashed, gray] (axis cs: 0.9, 0) |- (axis cs: 0, 0.9^4);
+
+            \addplot[
+                only marks,
+                mark=x,
+                mark size=3pt,
+                thick,
+                black
+            ] coordinates {(0.9, {0.9^4})} 
+            node[above left, font=\footnotesize] {A};
+
+            \end{axis}
+        \end{tikzpicture}
+    \end{minipage}
+\end{figure}
+
+
+\subsection*{Indice de Gini}
+
+En 1921, Corrado Gini reprend le travail de Lorenz et introduit un indice qui porte son nom, qui permet de mesurer concrètement le niveau d'inégalité de la population représentée dans la courbe de Lorenz.
+
+Il est question de mesurer la distance à l'égalité parfaite, à savoir la droite d'équation $y = x$. Il suffit alors de calculer l'intégrale entre la courbe de Lorenz et l'identité : en la doublant, on obtient un nombre entre 0 (égalité parfaite, les deux courbes sont confondues) et 1 (une seule personne gagne l'entièreté des revenus).
+
+\vspace{4mm}
+
+Le calcul de l'indice de Gini pour chaque pays permet d'avoir une vision globale des inégalités de salaires dans le monde :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{assets/carte_gini.png}
+    \caption{Indice de Gini par pays en 2017 (Wikimedia)}
+\end{figure}
+
+
+\subsection*{Adaptation à l'étude des réseaux routiers}
+
+Pour cette étude, il n'est pas question de la répartition des salaires dans une population, mais de la répartition des centralités parmi les cycles d'un graphe.
+
+Il suffit alors simplement de remplacer dans la courbe de Lorenz la part cumulée des salaires par la part cumulée des centralités, pour les cycles classés par centralité croissante. On note $\mathscr{C}_\Sigma$ la courbe de Lorenz, si bien que pour $t \in [0;1]$, $\mathscr{C}_\Sigma(t)$ est la centralité cumulée des $100t\%$ des cycles de plus faible centralité.
+
+\vspace{4mm}
+
+L'indice de Gini du graphe $\G$ est alors : $$\mathcal{G} = 1 - 2 \int_0^1 \mathscr{C}_\Sigma(t)dt$$ l'intégrale étant calculée par méthode des trapèzes.\footnote{Ici, on veut que l'indice de Gini traduise la robustesse d'un graphe et donc qu'il vaille 0 pour un graphe où toute la centralité repose sur un seul cycle, d'où le "$1 -$" dans la formule.}
+
+\vspace{4mm}
+
+Par exemple, le graphe suivant a un indice de Gini d'environ $0.68$ :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.3\linewidth]{assets/graphe_exemple.png}
+    \caption{Exemple de graphe et sa courbe de Lorenz}
+\end{figure}
+
 
 
 \printbibliography
