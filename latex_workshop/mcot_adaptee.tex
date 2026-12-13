@@ -64,11 +64,6 @@ Une des conclusions de mon étude est que le meilleur moyen pour garantir la rob
 
 \section*{Bibliographie commentée}
 
-
-
-\section*{Ancrage au thème de l'année}
-
-
 Le 14 août 2018, le pont Morandi, un des principaux axes de circulation de la ville de Gênes, s'effondre. Au-delà du lourd bilan humain, cet incident a eu un impact majeur sur l'organisation du réseau routier de la ville italienne. Amputé d'une de ses artères majeures, il a dû être entièrement réorganisé, avec l'instauration de déviations forçant parfois les véhicules à faire des détours de près de 150 km. Il en vient que le pont Morandi est un cas d'école pour l'étude de la robustesse d'un graphe routier : ici, un incident très localisé a eu un impact non négligeable sur plusieurs centaines de kilomètres de réseau.
 
 \vspace{0.3cm}
@@ -77,6 +72,27 @@ Avant de pouvoir analyser un réseau donné, il convient de définir la notion d
 
 \vspace{0.3cm}
 
+La théorie des graphes fournit un cadre naturel à cette analyse : les intersections sont représentées par des sommets et les routes par des arêtes, pondérées par les temps de parcours. Petito, Leotta et Ribaudo appliquent cette modélisation au réseau de Gênes, afin d'étudier les effets de la disparition du pont [1]. Ils montrent ainsi qu'une mesure classique, la centralité d'intermédiarité, qui compte les plus courts chemins passant par une arête, apporte déjà des informations pertinentes. Cependant, la taille du graphe étudié (plus de 50 000 sommets) pose des problèmes algorithmiques.
+
+\vspace{0.3cm}
+
+Gauthier, Furno et El Faouzi classent les axes critiques en simulant leur perturbation à l'aide d'un modèle dynamique de trafic, la performance du réseau étant évaluée par l'augmentation du coût total des déplacements [3]. Cette approche, qui tient compte de la demande et de la congestion, est précise mais également trop coûteuse, même pour des réseaux de taille moyenne. À l'inverse, les indicateurs statiques sont rapides mais peuvent se révéler inexacts lorsqu'ils ignorent le trafic. Un compromis entre réalisme et temps de calcul doit donc être trouvé.
+
+\vspace{0.3cm}
+
+Une autre approche consiste alors à s'intéresser non plus à des routes isolées, mais à des cycles, c'est-à-dire à des itinéraires fermés. Giscard et Hosten proposent ainsi de quantifier l'importance d'un cycle par la proportion de l'ensemble des trajets possibles qui l'empruntent, et appliquent cette idée au périphérique parisien [2]. Cette notion tient compte de la structure globale du graphe, et pas seulement des plus courts chemins.
+
+\vspace{0.3cm}
+
+Attribuer une importance à chaque élément ne suffit pas à caractériser un réseau entier : il faut encore étudier la répartition de cette importance. Pour cela, la courbe de Lorenz, qui représente initialement la part cumulée des salaires détenus par une fraction croissante d'une population [4] permet, une fois appliquée à la mesure de centralité de cycles, de visualiser l'équité de répartition de cette centralité. L'indice de Gini en résume numériquement l'écart à l'égalité parfaite par un nombre compris entre 0 et 1, qui donne une mesure de la robustesse du réseau [5].
+
+\vspace{0.3cm}
+
+La mise en œuvre d'une analyse fondée sur les cycles se heurte cependant à leur nombre, qui croît de manière exponentielle avec la taille des graphes denses. Il est donc nécessaire de ne considérer qu'une partie des cycles pour les calculs. Keith Paton a proposé un algorithme construisant, à partir d'un arbre couvrant, un ensemble fondamental de cycles, dont la combinaison permet d'engendrer tous les autres [6]. Cette base, de taille bien plus réduite, constitue un échantillon exploitable. Par ailleurs, les mesures s'exprimant à l'aide de déterminants peuvent être calculées par décomposition LU, qui factorise une matrice en un produit de deux matrices triangulaires [7].
+
+\vspace{0.3cm}
+
+Ces travaux suggèrent qu'une évaluation de la robustesse pourrait associer une mesure de l'importance des cycles à une étude de sa répartition, tout en restant calculable sur des réseaux réels. L'enjeu est alors de construire un indicateur global, sensible à la structure du réseau et aux temps de parcours.
 
 
 
@@ -108,7 +124,7 @@ Avant de pouvoir analyser un réseau donné, il convient de définir la notion d
     
     \item KEITH PATON : \emph{An algorithm for finding a fundamental set of cycles of a graph} : \url{https://doi.org/10.1145/363219.363232}
     
-    FRANÇOIS DE MARÇAY : \emph{Décomposition $A = LU$ de matrice $A$ quelconque} : \url{https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf}
+    \item FRANÇOIS DE MARÇAY : \emph{Décomposition $A = LU$ de matrice $A$ quelconque} : \url{https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf}
 
 \end{enumerate}
 

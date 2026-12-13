@@ -23,15 +23,13 @@
 
 - 📄 `MCOT_epreuve.pdf` : la Mise en Cohérence des Objectifs du TIPE, document à compléter en amont de l'épreuve et qui donne une vision d'ensemble du sujet (positionnements thématiques, références bibliographiques...). **Version envoyée au SCEI**
 
-- ~~📄 `MCOT_adaptee.pdf` : version de la MCOT plus cohérente avec mon travail final (cf. [Remarque sur la MCOT](#remarque-sur-la-mcot))~~
+- 📄 `MCOT_adaptee.pdf` : version de la MCOT plus cohérente avec mon travail final (cf. [Remarque sur la MCOT](#remarque-sur-la-mcot))
 
 - 📄 `Annexe.pdf` : le document que j'ai imprimé et remis au jury contenant des explications et démonstrations mathématiques, ainsi que tout mon code (qui est exactement celui dans `code/`)
 
 - 📄 `Beamer.pdf` : la présentation utilisée comme support le jour de l'épreuve
 
-- ~~📄 `Trame.pdf` : la trame complète de ma présentation (rédigée après coup) qui rend compte de ce que j'ai présenté au jury~~
-
-**|** *Les documents barrés seront ajoutés ultérieurement*
+- 📄 `Trame.pdf` : la trame complète de ma présentation (rédigée après coup) qui rend compte de ce que j'ai présenté au jury
 
 
 ## Résumé du travail
@@ -47,9 +45,7 @@ Mon travail cherche à montrer l'importance de la présence de cycles dans un r�
 
 La bibliographie de ma MCOT est très variée, car mon projet initial consistait à comparer plusieurs métriques de robustesse puis de les utiliser pour construire une « méta-métrique ». Faute de temps (15 min de passage), j'ai finalement retenu une seule métrique, que j'ai adaptée et complétée par la courbe de Lorenz et l'indice de Gini. Comme la MCOT devait être envoyée au SCEI en février (5 mois avant l'épreuve), elle ne traduit pas exactement mon travail final.
 
-Vous trouverez donc dans ce repo deux MCOT : `MCOT_epreuve.pdf`, remise au SCEI, et `MCOT_adaptee.pdf`*, rédigée après l'épreuve et plus fidèle à mon travail final. Cette dernière correspond à la version que j'aurais remise si mes objectifs de février avaient été les mêmes qu'en juin. La bibliographie est adaptée (articles que j'ai effectivement utilisés), c'est celle que vous trouverez dans [Bibliographie](#bibliographie).
-
-*\* disponible plus tard*
+Vous trouverez donc dans ce repo deux MCOT : `MCOT_epreuve.pdf`, remise au SCEI, et `MCOT_adaptee.pdf`, rédigée après l'épreuve et plus fidèle à mon travail final. Cette dernière correspond à la version que j'aurais remise si mes objectifs de février avaient été les mêmes qu'en juin. La bibliographie est adaptée (articles que j'ai effectivement utilisés), c'est celle que vous trouverez dans [Bibliographie](#bibliographie).
 
 
 ## Bibliographie
@@ -66,7 +62,7 @@ Vous trouverez donc dans ce repo deux MCOT : `MCOT_epreuve.pdf`, remise au SCEI,
 
 **[6]** Keith Paton : *An algorithm for finding a fundamental set of cycles of a graph*. https://doi.org/10.1145/363219.363232 (1969)
 
-**[7]** François De Marçay : *Décomposition $A = LU$ de matrice $A$ quelconque*. https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf
+**[7]** François De Marçay : *Décomposition A = LU de matrice A quelconque*. https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf
 
 
 &nbsp;
@@ -95,15 +91,13 @@ Vous trouverez donc dans ce repo deux MCOT : `MCOT_epreuve.pdf`, remise au SCEI,
 
 - 📄 `MCOT_epreuve.pdf`: the "Mise en Cohérence des Objectifs du TIPE" document, to be completed before the defense and which gives an overview of the subject (thematic positioning, bibliographic references...). **Version sent to SCEI**
 
-- ~~📄 `MCOT_adaptee.pdf`: version of the MCOT more consistent with my final work (see [Remark on the MCOT](#remark-on-the-mcot))~~
+- 📄 `MCOT_adaptee.pdf`: version of the MCOT more consistent with my final work (see [Remark on the MCOT](#remark-on-the-mcot))
 
 - 📄 `Annexe.pdf`: the document I printed and submitted to the jury containing explanations and mathematical demonstrations, as well as all my code (which is exactly the same as in `code/`)
 
 - 📄 `Beamer.pdf`: the presentation used as support on the day of the defense
 
-- ~~📄 `Trame.pdf`: the complete outline of my presentation (written afterwards) which reports on what I presented to the jury~~
-
-**|** *Crossed-out documents will be added later*
+- 📄 `Trame.pdf`: the complete outline of my presentation (written afterwards) which reports on what I presented to the jury
 
 
 ## Summary of the work
@@ -119,9 +113,7 @@ My work seeks to show the importance of the presence of cycles in a road network
 
 The bibliography of my MCOT is very varied, because my initial project was to compare several resilience metrics and then use them to build a "meta-metric". Due to time constraints (15 minutes of presentation), I ultimately retained only one metric, which I adapted and supplemented with the Lorenz curve and Gini index. Since the MCOT had to be sent to SCEI in February (5 months before the defense), it does not exactly reflect my final work.
 
-Thus, you will find in this repo two MCOTs: `MCOT_epreuve.pdf`, submitted to SCEI, and `MCOT_adaptee.pdf`*, written after the defense and more faithful to my final work. The latter corresponds to the version I would have submitted if my objectives in February had been the same as in June. The bibliography is adapted (articles that I actually used), it is the one you will find in [Bibliography](#bibliography).
-
-*\* available later*
+Thus, you will find in this repo two MCOTs: `MCOT_epreuve.pdf`, submitted to SCEI, and `MCOT_adaptee.pdf`, written after the defense and more faithful to my final work. The latter corresponds to the version I would have submitted if my objectives in February had been the same as in June. The bibliography is adapted (articles that I actually used), it is the one you will find in [Bibliography](#bibliography).
 
 
 ## Bibliography
@@ -138,4 +130,4 @@ Thus, you will find in this repo two MCOTs: `MCOT_epreuve.pdf`, submitted to SCE
 
 **[6]** Keith Paton: *An algorithm for finding a fundamental set of cycles of a graph*. https://doi.org/10.1145/363219.363232 (1969)
 
-**[7]** François De Marçay: *Décomposition $A = LU$ de matrice $A$ quelconque*. https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf
+**[7]** François De Marçay: *Décomposition A = LU de matrice A quelconque*. https://www.imo.universite-paris-saclay.fr/~joel.merker/Enseignement/Algebre-Lineaire-Geometrie/lu.pdf
