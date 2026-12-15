@@ -10,6 +10,7 @@
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{stmaryrd}
 \usepackage{mathrsfs}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -22,9 +23,71 @@
 \usepackage[hidelinks, citecolor=black]{hyperref}
 \usepackage[bottom]{footmisc} 
 \usepackage{csquotes}
-\usepackage[sorting=none]{biblatex}
+\usepackage[sorting=none,language=auto]{biblatex}
 
 \addbibresource{bib.bib}
+
+\DefineBibliographyStrings{french}{
+  in        = {dans},
+  url       = {Adresse},
+  urlseen   = {consulté le},
+  and       = {et},
+  andothers = {et\addabbrvspace al\adddot}
+}
+
+\DeclareFieldFormat[article]{title}{\mkbibquote{#1}}
+\DeclareFieldFormat[article]{journaltitle}{#1}
+
+\newbibmacro*{article:date}{%
+  \iffieldundef{date}
+    {\iffieldundef{year}{}{\printfield{year}}}
+    {\printdate}%
+}
+
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \printnames{author}%
+  \setunit{\adddot\space}%
+  \printfield[article]{title}%
+  \iffieldundef{journaltitle}
+    {%
+      \ifboolexpr{
+        test {\iffieldundef{date}}
+        and test {\iffieldundef{year}}
+      }
+        {}
+        {\setunit{\addcomma\space}\usebibmacro{article:date}}%
+    }
+    {%
+      \setunit{\adddot\space}%
+      \printtext{Dans\addcolon\space}%
+      \printfield{journaltitle}%
+      \iffieldundef{volume}
+        {}
+        {\setunit{\addcomma\space}\printfield{volume}}%
+      \iffieldundef{number}
+        {}
+        {\printfield[parens]{number}}%
+      \ifboolexpr{
+        test {\iffieldundef{date}}
+        and test {\iffieldundef{year}}
+      }
+        {}
+        {\setunit{\space}\printtext[parens]{\usebibmacro{article:date}}}%
+      \iffieldundef{pages}
+        {}
+        {\setunit{\addcomma\space}\bibstring{pages}%
+         \setunit{\addnbspace}\printfield{pages}}%
+    }%
+  \iffieldundef{doi}
+    {}
+    {\setunit{\adddot\space}\printfield{doi}}%
+  \iffieldundef{url}
+    {}
+    {\setunit{\adddot\space}\printfield{url}}%
+  \usebibmacro{finentry}%
+}
 
 \DeclareBibliographyCategory{cited}
 
@@ -73,8 +136,9 @@ Cela se comprend particulièrement bien en observant le plan du réseau routier 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\linewidth]{assets/plan_morandi_annote.png}
-    \caption{Plan simplifié du réseau routier de Gênes}
+    \caption[Plan simplifié du réseau routier de Gênes. Le pont Morandi est en rouge.]{Plan simplifié du réseau routier de Gênes\footnotemark{}. Le pont Morandi est en rouge.}
 \end{figure}
+\footnotetext{Données OpenStreetMap}
 
 \vspace{4mm}
 
@@ -106,9 +170,9 @@ On modélise un réseau routier par un graphe $\G = (\S, \A, \w)$ où :
 Plus précisément, $\w$ est telle que :
 
 \begin{itemize}
-    \item Pour $a = \{i, j\} \in \S^2$, $w(a) = w_{ij} = \ell(a) / v(a)$ avec $\ell(a)$ la longueur (en mètres) de l'axe et $v(a)$ (en mètres par seconde) la vitesse moyenne d'un véhicule qui parcourt cet axe ;
+    \item Pour $a = \{i, j\} \in \A$ ($i \neq j$), $w(a) = w_{ij} = \ell(a) / v(a)$ avec $\ell(a)$ la longueur (en mètres) de l'axe et $v(a)$ (en mètres par seconde) la vitesse moyenne d'un véhicule qui parcourt cet axe ;
     \item Pour $\{i, j\} \in \S^2 \backslash \A$, on pose $w_{ij} = + \infty$ ;
-    \item $w_{ij} = w_{ji}$ (le graphe est non orienté)
+    \item $\forall \{i,j\} \in \S^2, \ w_{ij} = w_{ji}$ (le graphe est non orienté)
 \end{itemize}
 
 Ainsi, $\w(a)$ n'est autre que la durée de parcours de l'arête $a$.
@@ -116,7 +180,7 @@ Ainsi, $\w(a)$ n'est autre que la durée de parcours de l'arête $a$.
 
 \section*{Importance d'une arête}
 
-Soit $A \in \{0;1\}^{n \times n}$ la matrice d'adjacence d'un graphe non pondéré à $n$ sommets. Par produit matriciel, on a : $$A^2 = \bigg(\sum\limits_{k=1}^n A_{ij}A_{kj}\bigg)_{1 \leq i,j \leq n}$$
+Soit $A \in \llbracket 0;1\rrbracket^{n \times n}$ la matrice d'adjacence d'un graphe non pondéré à $n$ sommets. Par produit matriciel, on a : $$A^2 = \bigg(\sum\limits_{k=1}^n A_{ij}A_{kj}\bigg)_{1 \leq i,j \leq n}$$
 
 Autrement dit, $(A^2)_{ij}$ représente le nombre de chemins $i \rightarrow k \rightarrow j$ (de longueur 2) reliant $i$ à $j$ dans le graphe. Par extension, $(A^p)_{ij}$ est le nombre de chemins de longueur $p$ reliant $i$ à $j$.
 
@@ -313,7 +377,7 @@ En 1905, Max O. Lorenz étudiait la répartition des salaires au sein de la soci
 
 En 1921, Corrado Gini reprend le travail de Lorenz et introduit un indice qui porte son nom, qui permet de mesurer concrètement le niveau d'inégalité de la population représentée dans la courbe de Lorenz.
 
-Il est question de mesurer la distance à l'égalité parfaite, à savoir la droite d'équation $y = x$. Il suffit alors de calculer l'intégrale entre la courbe de Lorenz et l'identité : en la doublant, on obtient un nombre entre 0 (égalité parfaite, les deux courbes sont confondues) et 1 (une seule personne gagne l'entièreté des revenus).
+Il est question de mesurer la distance à l'égalité parfaite, à savoir la droite d'équation $y = x$. Il suffit alors de calculer l'aire entre la courbe de Lorenz et l'identité : en la doublant, on obtient un nombre entre 0 (égalité parfaite, les deux courbes sont confondues) et 1 (une seule personne gagne l'entièreté des revenus).
 
 \vspace{4mm}
 
